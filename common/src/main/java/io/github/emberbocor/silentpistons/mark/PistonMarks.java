@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.piston.PistonMovingBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gameevent.GameEvent;
 
 public final class PistonMarks {
     // Pistons also move on the client thread of a singleplayer game.
@@ -39,7 +40,8 @@ public final class PistonMarks {
      */
     public static boolean use(ServerLevel level, ServerPlayer player, ItemStack stack, InteractionHand hand, BlockPos pos) {
         // Waxing is not allowed in Adventure mode either (ItemStack#useOn).
-        if (!player.getAbilities().mayBuild || !isPiston(level.getBlockState(pos))) {
+        BlockState state = level.getBlockState(pos);
+        if (!player.getAbilities().mayBuild || !isPiston(state)) {
             return false;
         }
         MarkData marks = MarkData.get(level);
@@ -47,15 +49,17 @@ public final class PistonMarks {
         if (!marked && stack.is(Items.HONEYCOMB)) {
             marks.add(pos.asLong());
             stack.consume(1, player);
+            level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, state));
             // A null player sends the event to the clicking player too; a vanilla client does not predict this click.
             level.levelEvent(null, LevelEvent.PARTICLES_AND_SOUND_WAX_ON, pos, 0);
             return true;
         }
         if (marked && stack.getItem() instanceof AxeItem && !player.isSecondaryUseActive()) {
             marks.remove(pos.asLong());
-            stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
             level.playSound(null, pos, SoundEvents.AXE_WAX_OFF, SoundSource.BLOCKS, 1.0F, 1.0F);
             level.levelEvent(null, LevelEvent.PARTICLES_WAX_OFF, pos, 0);
+            level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, state));
+            stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
             return true;
         }
         return false;

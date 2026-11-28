@@ -12,7 +12,7 @@ Available for NeoForge, Forge and Fabric.
 
 - **Wax with a honeycomb.** Right click a piston or sticky piston with a honeycomb. Its extend and retract sounds are gone from then on, for every player.
 - **Undo with an axe.** Right click a waxed piston with an axe and it makes its normal sounds again.
-- **Nothing else changes.** Movement, timing and redstone stay vanilla. Sculk sensors still detect the piston.
+- **Nothing else changes.** Movement, timing and redstone stay vanilla. Sculk sensors still detect the piston, and they also detect waxing and scraping, as with copper.
 - **Moves with the piston.** A waxed piston that is pushed or pulled by another piston stays waxed, so a silent flying machine stays silent.
 - **Saved with the world.** Wax survives server restarts and chunk reloads.
 - **No config, nothing to install on clients.**
@@ -37,10 +37,10 @@ Available for NeoForge, Forge and Fabric.
 
 | | NeoForge | Forge | Fabric |
 |---|---|---|---|
-| Minecraft | 1.21.1 | 1.21.1 | 1.21.1 |
+| Minecraft | 1.21.1 | 1.21.1 | 1.21 or 1.21.1 |
 | Java | 21 | 21 | 21 |
-| Loader | NeoForge 21.1.1 or newer | Forge 52.0.0 or newer | Fabric Loader 0.15.11 or newer |
-| Jar | `silentpistons-neoforge-1.21.1-<version>.jar` | `silentpistons-forge-1.21.1-<version>.jar` | `silentpistons-fabric-1.21.1-<version>.jar` |
+| Loader | NeoForge 21.1.1 or newer | Forge 52.0.0 or newer | Fabric Loader 0.15.10 or newer |
+| Jar | `silentpistons-neoforge-1.21.1-<version>.jar` | `silentpistons-forge-1.21.1-<version>.jar` | `silentpistons-fabric-1.21-1.21.1-<version>.jar` |
 
 On Minecraft 1.21.1, NeoForge and Forge are separate loaders that do not run each other's mods, so each has its own jar. Pick the jar that matches your server's loader. Fabric API is not needed.
 

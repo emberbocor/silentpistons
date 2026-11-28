@@ -3,6 +3,10 @@ plugins {
     id 'fabric-loom'
 }
 
+base {
+    archivesName = "${mod_id}-${project.name}-${fabric_minecraft_label}"
+}
+
 repositories {
     exclusiveContent {
         forRepository {
