@@ -35,14 +35,14 @@ Available for NeoForge, Forge and Fabric.
 
 ## Requirements
 
-| | NeoForge | Forge | Fabric |
-|---|---|---|---|
-| Minecraft | 1.21.1 | 1.21.1 | 1.21 or 1.21.1 |
-| Java | 21 | 21 | 21 |
-| Loader | NeoForge 21.1.1 or newer | Forge 52.0.0 or newer | Fabric Loader 0.15.10 or newer |
-| Jar | `silentpistons-neoforge-1.21.1-<version>.jar` | `silentpistons-forge-1.21.1-<version>.jar` | `silentpistons-fabric-1.21-1.21.1-<version>.jar` |
+| | Forge / NeoForge | Fabric |
+|---|---|---|
+| Minecraft | 1.20.1 | 1.20 or 1.20.1 |
+| Java | 17 | 17 |
+| Loader | Forge 47.1.0 or newer, or NeoForge 1.20.1 (47.1.5 or newer in the 47.1.x series) | Fabric Loader 0.14.21 or newer |
+| Jar | `silentpistons-forge-1.20.1-<version>.jar` | `silentpistons-fabric-1.20-1.20.1-<version>.jar` |
 
-On Minecraft 1.21.1, NeoForge and Forge are separate loaders that do not run each other's mods, so each has its own jar. Pick the jar that matches your server's loader. Fabric API is not needed.
+On Minecraft 1.20.1, NeoForge still runs Forge mods, so the Forge jar is used for both. Fabric API is not needed.
 
 ### Client and server
 
@@ -72,15 +72,15 @@ The world opens normally and every piston makes its normal sounds again, because
 
 ## Building
 
-Use JDK 21 and the included Gradle wrapper:
+Use JDK 21 to run Gradle, JDK 17 to compile the mod, and the included Gradle wrapper:
 
 ```
 ./gradlew build
 ```
 
-The jars are written to `neoforge/build/libs/`, `forge/build/libs/` and `fabric/build/libs/`.
+The jars are written to `forge/build/libs/` and `fabric/build/libs/`.
 
-Development profiles use `runs/1.21.1/neoforge` for both NeoForge sides, and separate `runs/1.21.1/forge-client`, `forge-server`, `fabric-client` and `fabric-server` directories. These directories are ignored by Git.
+Development profiles use separate `runs/1.20.1/forge-client`, `forge-server`, `fabric-client` and `fabric-server` directories. These directories are ignored by Git.
 
 ## License
 
