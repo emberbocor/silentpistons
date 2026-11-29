@@ -41,7 +41,7 @@ abstract class ServerPlayerGameModeMixin {
         } else if (PistonMarks.use(serverLevel, player, stack, hand, pos)) {
             silentpistons$usedPos = pos;
             silentpistons$usedTick = tick;
-            cir.setReturnValue(InteractionResult.SUCCESS);
+            cir.setReturnValue(InteractionResult.SUCCESS_SERVER);
         }
     }
 }

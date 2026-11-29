@@ -22,7 +22,7 @@ abstract class LevelChunkMixin {
 
     // Every block change on a loaded chunk ends here: breaking, explosions, commands and pistons.
     @Inject(method = "setBlockState", at = @At("RETURN"))
-    private void silentpistons$blockChanged(BlockPos pos, BlockState state, boolean isMoving, CallbackInfoReturnable<BlockState> cir) {
+    private void silentpistons$blockChanged(BlockPos pos, BlockState state, int flags, CallbackInfoReturnable<BlockState> cir) {
         if (level instanceof ServerLevel serverLevel) {
             PistonMarks.blockChanged(serverLevel, pos, cir.getReturnValue(), state);
         }
