@@ -8,15 +8,18 @@ import org.jetbrains.annotations.Nullable;
 import it.unimi.dsi.fastutil.longs.LongArrayList;
 import it.unimi.dsi.fastutil.longs.LongList;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.BlockTransformer;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.BlockTransformers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LevelEvent;
@@ -49,19 +52,25 @@ public final class PistonMarks {
             marks.add(pos.asLong());
             stack.consume(1, player);
             level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, state));
-            // A null player sends the event to the clicking player too; a vanilla client does not predict this click.
-            level.levelEvent(null, LevelEvent.PARTICLES_AND_SOUND_WAX_ON, pos, 0);
+            // Include the clicking player because a vanilla client does not predict this click.
+            level.levelEvent(null, LevelEvent.PARTICLES_WAX_ON, pos, 0);
+            level.playSound(null, pos, SoundEvents.HONEYCOMB_WAX_ON, SoundSource.BLOCKS, 1.0F, 1.0F);
             return true;
         }
-        if (marked && stack.getItem() instanceof AxeItem && !player.isSecondaryUseActive()) {
+        if (marked && isAxe(stack) && !player.isSecondaryUseActive()) {
             marks.remove(pos.asLong());
-            level.playSound(null, pos, SoundEvents.AXE_WAX_OFF, SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(null, pos, SoundEvents.AXE_WAX_OFF.value(), SoundSource.BLOCKS, 1.0F, 1.0F);
             level.levelEvent(null, LevelEvent.PARTICLES_WAX_OFF, pos, 0);
             level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, state));
             stack.hurtAndBreak(1, player, hand);
             return true;
         }
         return false;
+    }
+
+    private static boolean isAxe(ItemStack stack) {
+        Holder<BlockTransformer> transformer = stack.get(DataComponents.BLOCK_TRANSFORMER);
+        return transformer != null && transformer.is(BlockTransformers.AXE);
     }
 
     public static boolean isSilenced(ServerLevel level, BlockPos pos, SoundEvent sound) {
