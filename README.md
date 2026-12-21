@@ -37,12 +37,12 @@ Available for NeoForge, Forge and Fabric.
 
 | | NeoForge | Forge | Fabric |
 |---|---|---|---|
-| Minecraft | 26.3 | 26.3 | 26.3 |
+| Minecraft | 26.4–26.4.1 | 26.4–26.4.1 | 26.4–26.4.1 |
 | Java | 25 | 25 | 25 |
-| Loader | NeoForge 26.3.0.0-beta or newer for your Minecraft version | Forge 66.0.0 or newer for that Minecraft version | Fabric Loader 0.19.3 or newer |
-| Jar | `silentpistons-neoforge-26.3-<version>.jar` | `silentpistons-forge-26.3-<version>.jar` | `silentpistons-fabric-26.3-<version>.jar` |
+| Loader | NeoForge 26.4.0.0-beta or newer for your Minecraft version | Forge 67.0.0 (26.4) or 68.0.0 (26.4.1) or newer for that Minecraft version | Fabric Loader 0.19.3 or newer |
+| Jar | `silentpistons-neoforge-26.4-26.4.1-<version>.jar` | `silentpistons-forge-26.4-26.4.1-<version>.jar` | `silentpistons-fabric-26.4-26.4.1-<version>.jar` |
 
-On Minecraft 26.3, NeoForge and Forge are separate loaders that do not run each other's mods, so each has its own jar. Pick the jar that matches your server's loader. Fabric API is not needed.
+On Minecraft 26.4–26.4.1, NeoForge and Forge are separate loaders that do not run each other's mods, so each has its own jar. Pick the jar that matches your server's loader. Fabric API is not needed.
 
 ### Client and server
 
@@ -80,7 +80,7 @@ Use JDK 25 and the included Gradle wrapper:
 
 The jars are written to `neoforge/build/libs/`, `forge/build/libs/` and `fabric/build/libs/`.
 
-Development profiles use `runs/26.3/neoforge` for both NeoForge sides, and separate `runs/26.3/forge-client`, `forge-server`, `fabric-client` and `fabric-server` directories. These directories are ignored by Git.
+Development profiles use `runs/26.4/neoforge` for both NeoForge sides, and separate `runs/26.4/forge-client`, `forge-server`, `fabric-client` and `fabric-server` directories. These directories are ignored by Git.
 
 ## License
 
